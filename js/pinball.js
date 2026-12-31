@@ -28,7 +28,7 @@
     { x: 262, y: 215, r: 30 },
     { x: 201, y: 315, r: 32 },
   ];
-  const POSTS = [ { x: 92, y: 330, r: 9 }, { x: 310, y: 330, r: 9 } ];
+  const POSTS = [ { x: 92, y: 330, r: 9 }, { x: 282, y: 330, r: 9 } ];
 
   const FL = { px: 112, py: 596, len: 70, r: 9 };   // left flipper pivot
   const FR = { px: 288, py: 596, len: 70, r: 9 };
