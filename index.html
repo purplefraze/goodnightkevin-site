@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Goodnight Kevin · Sneak Peek</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <meta name="description" content="Goodnight Kevin: a cozy little night-time arcade of phone games. Sneak peek. Play pinball, snake and pong in your browser.">
+  <meta name="theme-color" content="#0d0a24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Goodnight Kevin">
+  <meta property="og:title" content="Goodnight Kevin · Sneak Peek">
+  <meta property="og:description" content="A cozy little night-time arcade. Pinball, Snake and Pong, right in your browser.">
+  <meta property="og:image" content="https://purplefraze.github.io/goodnightkevin-site/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://purplefraze.github.io/goodnightkevin-site/">
+  <link rel="canonical" href="https://purplefraze.github.io/goodnightkevin-site/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <!-- HOME -->
+  <main id="screen-home" class="screen home" aria-label="Goodnight Kevin home">
+    <div class="moon" aria-hidden="true"></div>
+
+    <header class="hero">
+      <div class="deco" aria-hidden="true">
+      <svg class="ghost" viewBox="0 0 64 72" aria-hidden="true">
+      <path d="M8 66V30C8 15 18 6 32 6s24 9 24 24v36l-8-6-8 6-8-6-8 6-8-6z" fill="#e9f7ff"/>
+      <circle cx="24" cy="32" r="3.4" fill="#2a1f4d"/>
+      <circle cx="40" cy="32" r="3.4" fill="#2a1f4d"/>
+      <ellipse cx="32" cy="41" rx="3.2" ry="2.4" fill="#ff8fc7" opacity=".8"/>
+    </svg>
+        <span class="tag">sneak peek</span>
+      <svg class="hangman" viewBox="0 0 80 80" aria-hidden="true">
+      <g stroke="#b9a6ff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".75">
+        <path d="M10 74h34M20 74V8h34v10"/>
+        <circle cx="54" cy="26" r="7"/>
+        <path d="M54 33v18M54 38l-9 7M54 38l9 7M54 51l-7 11M54 51l7 11"/>
+      </g>
+    </svg>
+      </div>
+      <h1 class="title"><span>Goodnight</span> <span class="pink">Kevin</span></h1>
+      <p class="sub">A cozy little arcade for after lights out.</p>
+    </header>
+
+    <nav class="games" aria-label="Choose a game">
+      <button class="game-btn" data-game="pinball" type="button">
+        <span class="game-ico" aria-hidden="true"><span class="bubble"></span></span>
+        <span class="game-txt"><b>Pinball</b><small>69 seconds · pink bubble ball</small></span>
+        <span class="game-best" data-best="pinball"></span>
+      </button>
+      <button class="game-btn" data-game="snake" type="button">
+        <span class="game-ico" aria-hidden="true"><span class="snake-ico"></span></span>
+        <span class="game-txt"><b>Snake</b><small>Eat the pink balls, grow longer</small></span>
+        <span class="game-best" data-best="snake"></span>
+      </button>
+      <button class="game-btn" data-game="pong" type="button">
+        <span class="game-ico" aria-hidden="true"><span class="pong-ico"></span></span>
+        <span class="game-txt"><b>Pong</b><small>You vs. the computer · first to 7</small></span>
+        <span class="game-best" data-best="pong"></span>
+      </button>
+    </nav>
+
+    <p class="app-line">Get the app: <span>coming soon</span></p>
+
+    <!-- Ad slot reserved for later. Intentionally empty. -->
+    <div id="ad-slot" class="ad-slot" hidden aria-hidden="true"></div>
+
+    <footer class="foot">
+      <a href="privacy.html">Privacy note</a>
+      <span>© 2027 Snapp Dogg Studios</span>
+    </footer>
+  </main>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen game" hidden aria-label="Game">
+    <div class="hud">
+      <button id="btn-home" class="hud-btn" type="button" aria-label="Back to home">‹ Home</button>
+      <div class="hud-mid">
+        <div id="hud-title" class="hud-title">Pinball</div>
+        <div class="hud-stats">
+          <span>Score <b id="hud-score">0</b></span>
+          <span id="hud-extra-wrap"><span id="hud-extra-label">Time</span> <b id="hud-extra">69</b></span>
+          <span>Best <b id="hud-best">0</b></span>
+        </div>
+      </div>
+      <button id="btn-pause" class="hud-btn" type="button" aria-label="Pause">❚❚</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="cv" aria-label="Game canvas"></canvas>
+
+      <div id="overlay-start" class="overlay">
+        <div class="card">
+          <h2 id="start-title">Pinball</h2>
+          <p id="start-help" class="help"></p>
+          <button id="btn-start" class="big-btn" type="button">Start</button>
+        </div>
+      </div>
+
+      <div id="overlay-pause" class="overlay" hidden>
+        <div class="card">
+          <h2>Paused</h2>
+          <button id="btn-resume" class="big-btn" type="button">Resume</button>
+          <button id="btn-quit" class="link-btn" type="button">Back to home</button>
+        </div>
+      </div>
+
+      <div id="overlay-over" class="overlay" hidden>
+        <div class="card">
+          <p id="over-kicker" class="kicker">Game over</p>
+          <h2 id="over-title">Nice run!</h2>
+          <p class="score-line">Score <b id="over-score">0</b></p>
+          <p class="best-line" id="over-best">Best 0</p>
+          <button id="btn-again" class="big-btn" type="button">Play again</button>
+          <button id="btn-over-home" class="link-btn" type="button">Back to home</button>
+          <!-- Ad slot reserved for later. Intentionally empty. -->
+          <div id="ad-slot-over" class="ad-slot" hidden aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="touch-pad" class="touch-pad" aria-hidden="true">
+      <div class="tp tp-left">◀ Left</div>
+      <div class="tp tp-right">Right ▶</div>
+    </div>
+  </section>
+
+  <script src="js/common.js"></script>
+  <script src="js/pinball.js"></script>
+  <script src="js/snake.js"></script>
+  <script src="js/pong.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
